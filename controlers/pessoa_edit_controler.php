@@ -20,5 +20,6 @@ if(isset($foto)) {
 
 $pessoa->atualizar();
 
+setcookie
 header("Location: /CRUD_YT/index.php");
 exit();

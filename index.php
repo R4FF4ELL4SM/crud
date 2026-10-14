@@ -3,6 +3,17 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/CRUD_YT/templates/_cabecalho.php";
 $lista = Pessoa::listar();
 ?>
 
+<?php if (isset($_COOKIE['aviso'])): ?>
+<section>
+    <div class="alert alert-warning d-flex align-items-center" role="alert">
+    <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+        <div>
+            <?= $_COOKIE['aviso'] ?>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+
     <?php if (Auth::estaAutenticado()): ?>
         <section class="m-3">
             <table class="table table-striped table-hover align-baseline">
@@ -32,6 +43,7 @@ $lista = Pessoa::listar();
                         <td></td>
                     <?php endif; ?>
                 </tr>
+
                 <?php endforeach; ?>
             </table>
         </section>

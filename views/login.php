@@ -5,6 +5,7 @@ if(Auth::estaAutenticado()){
     header("Location: /CRUD_YT/index.php");
     exit();
 }
+
 ?>
     <section class="d-flex justify-content-center"> 
         <section class="m-3 w-50 d-flex justify-content-center">

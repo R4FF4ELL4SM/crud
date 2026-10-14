@@ -3,8 +3,8 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/CRUD_YT/templates/_cabecalho.php"; ?>
 
     <section class="d-flex justify-content-center"> 
         <section class="m-3 w-50 d-flex justify-content-center">
-            <form action="/CRUD_YT/controlers/usuario_add_controler.php" method="post">
-                <input type="hidden" name="id" value="<?= $id; ?>">
+            <form action="/CRUD_YT/controlers/usuario_add_controler.php" method="post" enctype="multipart/form-data">
+                
 
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>

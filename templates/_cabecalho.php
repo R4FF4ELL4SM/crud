@@ -19,33 +19,29 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/CRUD_YT/auth/auth.php";
 </head>
 <body>
 
-<nav class="navbar sm:navbar-expand bg-1 fg-2">
+<nav class="navbar navbar-expand-lg bg-body-tertiary">
   <div class="container-fluid">
-    <a class="navbar-brand" href="#">Navbar</a>
-    <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon" aria-hidden="true"></span>
+    <a class="navbar-brand" href="/CRUD_YT/index.php">Navbar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
     </button>
-    <dialog class="drawer drawer-end" tabindex="-1" id="navbarNavAltMarkup" aria-labelledby="navbarNavAltMarkupLabel">
-      <div class="drawer-header">
-        <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menu</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
-      </div>
-      <div class="drawer-body">
-        <div class="nav nav-pills navbar-nav">
-            <a class="nav-link active" aria-current="page" href="/CRUD_YT/index.php">Página Inicial</a>
-            <?php if (Auth::estaAutenticado()): ?>
-                <a class="nav-link" href="/CRUD_YT/views/login.php">Login</a>
-            <?php else: ?>
-                <a class="nav-link" href="/CRUD_YT/controlers/logout.php">Sair</a>
-            <?php endif; ?>
-        </div>
-        <li>
-            <?php if(Auth::estaAutenticado()): ?>
-                Seja Bem-vindo, <?= $_SESSION['email'] ?>
-            <?php endif; ?>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="/CRUD_YT/index.php">Página Inicial</a>
         </li>
-      </div>
-    </dialog>
+        <li class="nav-item">
+          <?php if (!Auth::estaAutenticado()): ?>
+            <a class="nav-link" href="/CRUD_YT/views/login.php">Login</a>
+          <?php else: ?>
+            <a class="nav-link" href="/CRUD_YT/controlers/logout.php">Sair</a>
+          <?php endif; ?>
+        </li>
+        <li>
+          <?php if(Auth::estaAutenticado()): ?>
+            Seja Bem-vindo, <?= $_SESSION['email'] ?>
+          <?php endif; ?>
+      </ul>
+    </div>
   </div>
 </nav>
-       

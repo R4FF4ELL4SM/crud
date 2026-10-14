@@ -12,6 +12,7 @@ $senha = password_hash($_POST['senha'], PASSWORD_DEFAULT);
 $novoUsuario = new Usuario();
 $novoUsuario->setEmail($email);
 $novoUsuario->setSenha($senha);
+$novoUsuario->criar();
 
 
 header("Location: /CRUD_YT/views/login.php");

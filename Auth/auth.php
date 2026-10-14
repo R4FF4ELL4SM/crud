@@ -6,7 +6,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . "/CRUD_YT/models/usuario.php";
 session_start();
 
 class Auth {
-    public static function logar($email,$senha){
+    public static function logar($email, $senha){
         $sql = "SELECT * FROM usuario WHERE email = :email";
         $conexao = Conexao::conectar();
         $stmt = $conexao->prepare($sql);
