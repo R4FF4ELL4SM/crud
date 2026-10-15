@@ -17,7 +17,7 @@
 
                 <div class="mb-3">
                     <label for="nome" class="form-label">Nome</label>
-                    <input type="text" class="form-control" id="nome" name="nome" value="<?= $pessoa->getNome(); ?>">
+                    <input type="text" class="form-control" id="nome" name="nome" autofocus required value="<?= $pessoa->getNome(); ?>">
                 </div>
 
                 <div class="mb-3">

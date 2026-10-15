@@ -22,6 +22,7 @@ class Auth {
             header("Location: /CRUD_YT/index.php");
             exit();
         } else {
+            setcookie('aviso', 'Email ou senha incorretos', time() + 3600, '/CRUD_YT/');
             header("Location: /CRUD_YT/views/login.php?error=1");
             exit();
         }

@@ -14,10 +14,11 @@ $pessoa->setNome($nome);
 if(isset($foto)) {
     $pessoa->setFoto($foto);
 } else {
-    $pessoa->setFoto(file_get_contents($_SERVER['DOCUMENT_ROOT'] . "/CRUD_YT/imgs/sem_foto.webp"));
+    $pessoa->setFoto(file_get_contents($_SERVER['DOCUMENT_ROOT'] . "/CRUD_YT/imgs/sem_img.png"));
 }
 
 $pessoa->criar();
 
+setcookie('aviso', 'Pessoa adicionada com sucesso', time() + 3600, '/CRUD_YT/');
 header("Location: /CRUD_YT/index.php");
 exit();

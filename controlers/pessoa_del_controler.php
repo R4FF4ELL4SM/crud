@@ -7,5 +7,6 @@ $pessoa = new Pessoa($id);
 
 $pessoa->deletar();
 
+setcookie('aviso', 'Pessoa deletada com sucesso', time() + 3600, '/CRUD_YT/');
 header("Location: /CRUD_YT/index.php");
 exit();

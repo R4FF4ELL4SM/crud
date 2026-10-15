@@ -4,14 +4,15 @@ $lista = Pessoa::listar();
 ?>
 
 <?php if (isset($_COOKIE['aviso'])): ?>
-<section>
-    <div class="alert alert-warning d-flex align-items-center" role="alert">
-    <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
-        <div>
-            <?= $_COOKIE['aviso'] ?>
+<?php setcookie('aviso', '', time() - 10000, '/CRUD_YT/') ?>
+    <section class="m-3">
+        <div class="alert alert-warning d-flex align-items-center" role="alert">
+        <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+            <div>
+                <?= $_COOKIE['aviso'] ?>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 <?php endif; ?>
 
     <?php if (Auth::estaAutenticado()): ?>
@@ -26,7 +27,7 @@ $lista = Pessoa::listar();
                 </tr>
                 <?php foreach($lista as $pessoa): ?>
                 <tr>
-                    <td><img src="data:image;base64,<?= base64_encode($pessoa['foto']); ?>" alt=""></td>
+                    <td><img src="data:image;base64,<?= base64_encode($pessoa['foto']); ?>" alt="" width="100px" height="100px"></td>
                     <td><?= $pessoa['nome']; ?></td>
                     <?php if($_SESSION['nivel'] > 1) : ?>
                     <td>

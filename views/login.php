@@ -7,6 +7,19 @@ if(Auth::estaAutenticado()){
 }
 
 ?>
+
+<?php if (isset($_COOKIE['aviso'])): ?>
+<?php setcookie('aviso', '', time() - 10000, '/CRUD_YT/') ?>
+    <section class="m-3">
+        <div class="alert alert-warning d-flex align-items-center" role="alert">
+        <svg class="bi flex-shrink-0 me-2" role="img" aria-label="Warning:"><use xlink:href="#exclamation-triangle-fill"/></svg>
+            <div>
+                <?= $_COOKIE['aviso'] ?>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>
+
     <section class="d-flex justify-content-center"> 
         <section class="m-3 w-50 d-flex justify-content-center">
             <form action="/CRUD_YT/controlers/login.php" method="post">
@@ -14,7 +27,7 @@ if(Auth::estaAutenticado()){
 
                 <div class="mb-3">
                     <label for="email" class="form-label">Email</label>
-                    <input type="email" class="form-control" id="email" name="email">
+                    <input type="email" class="form-control" id="email" name="email" autofocus required>
                 </div>
 
                 <div class="mb-3">

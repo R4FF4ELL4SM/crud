@@ -14,6 +14,6 @@ $novoUsuario->setEmail($email);
 $novoUsuario->setSenha($senha);
 $novoUsuario->criar();
 
-
+setcookie('aviso', 'Cadastro concluído', time() + 3600, '/CRUD_YT/');
 header("Location: /CRUD_YT/views/login.php");
 exit();
