@@ -20,5 +20,6 @@ if(isset($foto)) {
 
 $pessoa->atualizar();
 
+setcookie('aviso', 'Pessoa editada com sucesso', time() + 3600, '/CRUD_YT/');
 header("Location: /CRUD_YT/index.php");
 exit();
