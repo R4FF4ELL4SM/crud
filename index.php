@@ -30,9 +30,8 @@ $lista = Pessoa::listar();
 </section>
 
     <section class="m-3">
-        <table class="table table-striped table-hover">
+        <table class="table table-striped table-hover align-middle">
             <tr>
-
                 <th>Foto</th>
                 <th>Nome</th>
                 <th colspan="2">
@@ -41,7 +40,7 @@ $lista = Pessoa::listar();
             </tr>
             <?php foreach($lista as $pessoa): ?>
             <tr>
-                <td><img src="data:image;base64,<?= base64_encode($pessoa['foto']); ?>" alt=""></td>
+                <td><img src="data:image;base64,<?= base64_encode($pessoa['foto']); ?>" alt="" style="width: 70px; height: 70px; object-fit: cover;"></td>
                 <td><?= $pessoa['nome']; ?></td>
                 <td>
                     <a href="/CRUD_YT/views/pessoa_edit_view.php?id=<?= $pessoa['id_pessoa']; ?>" class="btn btn-warning"><span class="material-symbols-outlined">edit</span>Editar</a>
